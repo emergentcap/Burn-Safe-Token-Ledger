@@ -1,0 +1,23 @@
+# Personal config and usage data — NEVER commit
+personal-config.json
+**/personal-config.json
+usage.normalized.jsonl
+**/usage.normalized.jsonl
+*.local.json
+*.local.jsonl
+
+# Router / spend logs
+.router-spend.json
+*-spend.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,10 @@
+{
+  "name": "burn-safe-token-ledger",
+  "version": "0.1.0",
+  "description": "Assess and adjust to Anthropic's June 15 2026 Agent SDK credit billing change: classify interactive vs programmatic Claude token burn by system, break out caching impact, project the credit cost for your plan from your own usage, and get routing/workflow fixes. Token-burn dashboard concept credited to Nate B. Jones (June 2026).",
+  "author": {"name": "emergentcap"},
+  "license": "MIT",
+  "keywords": ["claude", "claude-code", "agent-sdk", "billing", "tokens", "cost", "caching", "credit", "routing"],
+  "skills": ["./skills/burn-safe-token-ledger"],
+  "commands": ["./commands/burn-audit.md"]
+}

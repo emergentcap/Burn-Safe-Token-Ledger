@@ -1,0 +1,44 @@
+{
+  "_comment": "Copy to personal-config.json (gitignored) and edit. Never commit your real paths.",
+  "plan": "max20x",
+  "default_model": "claude-sonnet-4-6",
+  "extra_usage_enabled": false,
+  "sources": [
+    {
+      "name": "interactive-claude-code",
+      "glob": "~/.claude/projects/**/*.jsonl",
+      "format": "claude_code_transcript",
+      "class": "interactive",
+      "system": "Claude Code (interactive)"
+    },
+    {
+      "name": "headless-agent-sdk-jobs",
+      "glob": "~/agent-logs/**/*.jsonl",
+      "format": "normalized",
+      "class": "programmatic",
+      "system": "Agent SDK jobs"
+    },
+    {
+      "name": "scheduled-cron-launchd",
+      "glob": "~/automation-logs/**/*.jsonl",
+      "format": "jsonl_usage",
+      "class": "programmatic",
+      "system": "scheduled jobs",
+      "field_map": {
+        "input": "prompt_tokens",
+        "output": "completion_tokens",
+        "cache_read": "cache_read_input_tokens",
+        "cache_creation": "cache_creation_input_tokens",
+        "model": "model",
+        "ts": "timestamp"
+      }
+    },
+    {
+      "name": "third-party-router",
+      "glob": "~/router-logs/**/*.jsonl",
+      "format": "normalized",
+      "class": "programmatic",
+      "system": "external router (own API key — NOT on subscription credit)"
+    }
+  ]
+}

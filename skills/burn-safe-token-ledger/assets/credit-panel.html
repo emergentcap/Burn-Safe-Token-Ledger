@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burn-Safe Token Ledger — Credit Panel</title>
+<style>
+  :root{--bg:#0a0a0f;--card:#13131a;--border:#1e1e2e;--accent:#7c6cfa;--green:#22d3a6;--amber:#f59e0b;--red:#ef4444;--text:#e2e8f0;--muted:#64748b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'SF Pro Text','Segoe UI',system-ui,sans-serif;font-size:14px;padding:24px}
+  h1{font-size:16px;color:var(--accent);margin-bottom:4px}
+  .sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+  .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+  .bar{height:10px;background:rgba(255,255,255,.06);border-radius:5px;overflow:hidden;margin-top:10px}
+  .fill{height:100%;border-radius:5px;transition:width .4s}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{font-size:10px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
+  td{padding:7px 10px;border-bottom:1px solid rgba(30,30,46,.6);font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600}
+  .pi{background:rgba(34,211,166,.15);color:var(--green)}
+  .pp{background:rgba(245,158,11,.15);color:var(--amber)}
+</style>
+</head>
+<body>
+<h1>Burn-Safe Token Ledger — Agent SDK Credit Panel</h1>
+<div class="sub">Interactive (unchanged) vs Programmatic (metered credit) · caching impact broken out · concept after Nate B. Jones</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="t">Programmatic spend this cycle</div>
+    <div class="big" id="prog">$0.00</div>
+    <div class="bar"><div class="fill" id="creditfill" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--green))"></div></div>
+    <div class="sub" id="creditnote">of $0 credit</div>
+  </div>
+  <div class="card">
+    <div class="t">Interactive spend (no credit impact)</div>
+    <div class="big green" id="inter">$0.00</div>
+    <div class="sub">subscription limits, unchanged by June 15</div>
+  </div>
+  <div class="card">
+    <div class="t">Saved by caching</div>
+    <div class="big" id="saved">$0.00</div>
+    <div class="sub" id="recov">recoverable on programmatic: $0.00</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="t">Programmatic burn by system (what hits the credit)</div>
+  <table>
+    <thead><tr><th>System</th><th>Class</th><th>Cost</th><th>Cache hit</th><th>Saved</th><th>Recoverable</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="6" style="color:var(--muted)">Load classify_burn.py --json + analyze_caching.py --json output below.</td></tr></tbody>
+  </table>
+</div>
+
+<script>
+// Self-contained: paste outputs from the scripts to populate. No network calls.
+// classify = JSON from `classify_burn.py --json`; caching = JSON from `analyze_caching.py --json`.
+// const PLAN_CREDIT = 200;  // set to your plan: 20 | 100 | 200
+function render(classify, caching, planCredit){
+  const fmt = v => '$'+(v||0).toFixed(2);
+  const prog = classify.by_class.programmatic || {cost:0,cache_saved:0};
+  const inter = classify.by_class.interactive || {cost:0,cache_saved:0};
+  document.getElementById('prog').textContent = fmt(prog.cost);
+  document.getElementById('inter').textContent = fmt(inter.cost);
+  document.getElementById('saved').textContent = fmt((prog.cache_saved||0)+(inter.cache_saved||0));
+  const pct = planCredit ? Math.min(100, prog.cost/planCredit*100) : 0;
+  const fill = document.getElementById('creditfill');
+  fill.style.width = pct+'%';
+  fill.style.background = pct>90 ? 'var(--red)' : pct>70 ? 'var(--amber)' : 'linear-gradient(90deg,var(--accent),var(--green))';
+  document.getElementById('creditnote').textContent = `of $${planCredit} credit · ${pct.toFixed(0)}% used`;
+  const recovProg = (caching.by_system||[]).filter(r=>r.class==='programmatic').reduce((a,r)=>a+(r.recoverable||0),0);
+  document.getElementById('recov').textContent = 'recoverable on programmatic: '+fmt(recovProg);
+  const recMap = {};
+  (caching.by_system||[]).forEach(r=>recMap[r.class+'|'+r.system]=r.recoverable||0);
+  const rows = (classify.by_system||[]).filter(r=>r.class==='programmatic')
+    .sort((a,b)=>b.cost-a.cost).map(r=>`<tr>
+      <td>${r.system}</td>
+      <td><span class="pill pp">programmatic</span></td>
+      <td>${fmt(r.cost)}</td>
+      <td>${(r.cache_hit_pct||0).toFixed(0)}%</td>
+      <td>${fmt(r.cache_saved)}</td>
+      <td>${fmt(recMap['programmatic|'+r.system]||0)}</td></tr>`).join('');
+  document.getElementById('rows').innerHTML = rows || '<tr><td colspan="6" style="color:var(--muted)">No programmatic burn yet.</td></tr>';
+}
+// Example wiring:
+// render(CLASSIFY_JSON, CACHING_JSON, 200);
+</script>
+</body>
+</html>

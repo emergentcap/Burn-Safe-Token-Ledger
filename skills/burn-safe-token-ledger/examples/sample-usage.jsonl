@@ -1,0 +1,8 @@
+{"ts":"2026-06-08T09:00:00Z","session":"s-int-1","system":"Claude Code (interactive)","class":"interactive","model":"claude-sonnet-4-6","input":50000,"output":5000,"cache_creation":0,"cache_read":100000,"tools":["Read","Edit"]}
+{"ts":"2026-06-08T10:30:00Z","session":"s-int-1","system":"Claude Code (interactive)","class":"interactive","model":"claude-sonnet-4-6","input":40000,"output":4000,"cache_creation":20000,"cache_read":80000,"tools":["Grep"]}
+{"ts":"2026-06-09T02:00:00Z","session":"s-sdk-1","system":"Agent SDK jobs","class":"programmatic","model":"claude-sonnet-4-6","input":150000,"output":30000,"cache_creation":0,"cache_read":0,"tools":["Bash"]}
+{"ts":"2026-06-10T02:00:00Z","session":"s-sdk-2","system":"Agent SDK jobs","class":"programmatic","model":"claude-sonnet-4-6","input":120000,"output":20000,"cache_creation":0,"cache_read":0,"tools":["Bash"]}
+{"ts":"2026-06-11T03:00:00Z","session":"s-cron-1","system":"scheduled jobs","class":"programmatic","model":"claude-sonnet-4-6","input":30000,"output":5000,"cache_creation":0,"cache_read":70000,"tools":["WebFetch"]}
+{"ts":"2026-06-12T03:00:00Z","session":"s-cron-2","system":"scheduled jobs","class":"programmatic","model":"claude-sonnet-4-6","input":25000,"output":4000,"cache_creation":0,"cache_read":60000,"tools":["WebFetch"]}
+{"ts":"2026-06-13T14:00:00Z","session":"s-router-1","system":"external router (own API key)","class":"programmatic","model":"anthropic/claude-opus-4.6","input":20000,"output":8000,"cache_creation":0,"cache_read":0,"tools":[]}
+{"ts":"2026-06-15T02:00:00Z","session":"s-sdk-3","system":"Agent SDK jobs","class":"programmatic","model":"claude-sonnet-4-6","input":160000,"output":28000,"cache_creation":0,"cache_read":0,"tools":["Bash"]}

@@ -1,0 +1,15 @@
+{
+  "name": "burn-safe-token-ledger",
+  "owner": {"name": "emergentcap"},
+  "metadata": {
+    "description": "Burn-Safe Token Ledger — survive Anthropic's June 15 2026 Agent SDK credit change with your bill unchanged.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "burn-safe-token-ledger",
+      "source": "./",
+      "description": "Classify interactive vs programmatic Claude token burn by system, break out caching impact (Nate B. Jones dashboard concept), project the Agent SDK credit cost for your plan, and get routing/workflow fixes."
+    }
+  ]
+}
